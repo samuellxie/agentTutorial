@@ -1,0 +1,571 @@
+<style>
+  .evo-wrap {
+    font-family: "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #0f172a;
+    background:
+      radial-gradient(circle at top left, rgba(251, 191, 36, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(59, 130, 246, 0.16), transparent 30%),
+      linear-gradient(180deg, #fffdf8 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+  }
+
+  .evo-hero {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .evo-eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .evo-title {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .evo-subtitle {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #334155;
+    max-width: 980px;
+  }
+
+  .evo-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+    margin-bottom: 18px;
+  }
+
+  .evo-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 22px 20px 20px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  .evo-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+  }
+
+  .stage-pe::before {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  }
+
+  .stage-ce::before {
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  }
+
+  .stage-he::before {
+    background: linear-gradient(90deg, #10b981, #34d399);
+  }
+
+  .stage-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .stage-name {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .stage-question {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
+  }
+
+  .stage-row {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stage-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .stage-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stage-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stage-strong {
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stage-limit {
+    padding: 12px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+  }
+
+  .evo-arrowbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 4px 0 24px;
+  }
+
+  .evo-arrow-label {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .evo-arrow {
+    font-size: 28px;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+
+  .evo-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .strip-box {
+    border-radius: 18px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+  }
+
+  .strip-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .strip-text {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .harness-panel {
+    display: grid;
+    gap: 18px;
+    border-radius: 24px;
+    padding: 22px;
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 50%, #ecfeff 100%);
+    border: 1px solid #cbd5e1;
+    margin-bottom: 24px;
+  }
+
+  .harness-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: end;
+  }
+
+  .harness-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .harness-subtitle {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #334155;
+    max-width: 820px;
+  }
+
+  .harness-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .harness-layer {
+    min-height: 148px;
+    padding: 14px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .layer-index {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0ea5e9;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .layer-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .layer-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #334155;
+  }
+
+  .evo-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .compare-card {
+    border-radius: 22px;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  .compare-card.good {
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border-color: #86efac;
+  }
+
+  .compare-card.risk {
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    border-color: #fdba74;
+  }
+
+  .compare-title {
+    font-size: 22px;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .compare-copy {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #334155;
+  }
+
+  .compare-highlight {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .good .compare-highlight {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .risk .compare-highlight {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+
+  .evo-quote {
+    border-radius: 22px;
+    padding: 18px 20px;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 18px;
+    line-height: 1.9;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .evo-quote strong {
+    color: #fef08a;
+  }
+
+  @media (max-width: 1180px) {
+    .evo-stage-grid,
+    .evo-strip,
+    .evo-compare {
+      grid-template-columns: 1fr;
+    }
+
+    .evo-arrowbar {
+      grid-template-columns: 1fr;
+    }
+
+    .evo-arrow {
+      transform: rotate(90deg);
+      text-align: center;
+    }
+
+    .harness-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .evo-wrap {
+      padding: 18px;
+      border-radius: 22px;
+    }
+
+    .evo-title {
+      font-size: 28px;
+    }
+
+    .stage-name,
+    .compare-title,
+    .harness-title {
+      font-size: 22px;
+    }
+
+    .harness-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="evo-wrap">
+  <div class="evo-hero">
+    <div class="evo-eyebrow">Agent Engineering Shift</div>
+    <div class="evo-title">从 Prompt Engineering，到 Context Engineering，再到 Harness Engineering</div>
+    <div class="evo-subtitle">
+      一句话概括这几年的变化：我们一开始在优化“怎么说”，后来在优化“给它看什么”，现在更核心的是优化“把它放进什么系统里工作”。
+    </div>
+  </div>
+
+  <div class="evo-stage-grid">
+    <section class="evo-stage stage-pe">
+      <div class="stage-kicker">Stage 1</div>
+      <div class="stage-name">Prompt Engineering</div>
+      <div class="stage-question">核心问题：我该怎么把指令说得更清楚？</div>
+      <div class="stage-row">
+        <div class="stage-label">主要优化对象</div>
+        <div class="stage-chips">
+          <span class="stage-chip">system prompt</span>
+          <span class="stage-chip">few-shot</span>
+          <span class="stage-chip">格式约束</span>
+          <span class="stage-chip">措辞稳定性</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">擅长解决</div>
+        <div class="stage-strong">提升单轮生成质量，让模型在一次回答里更清楚、更可控。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">典型局限</div>
+        <div class="stage-limit">遇到长流程、多工具、多状态、多轮修正时，只靠 prompt 往往不够。</div>
+      </div>
+    </section>
+
+    <section class="evo-stage stage-ce">
+      <div class="stage-kicker">Stage 2</div>
+      <div class="stage-name">Context Engineering</div>
+      <div class="stage-question">核心问题：此刻到底该让模型看到什么？</div>
+      <div class="stage-row">
+        <div class="stage-label">主要优化对象</div>
+        <div class="stage-chips">
+          <span class="stage-chip">历史对话</span>
+          <span class="stage-chip">RAG 检索</span>
+          <span class="stage-chip">工具结果</span>
+          <span class="stage-chip">压缩总结</span>
+          <span class="stage-chip">记忆注入</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">擅长解决</div>
+        <div class="stage-strong">把有限 context window 用在最关键的信息上，让 agent 在每一步“看对东西”。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">典型局限</div>
+        <div class="stage-limit">即使给对了上下文，如果没有工具、约束、反馈和持久化，任务仍可能跑偏。</div>
+      </div>
+    </section>
+
+    <section class="evo-stage stage-he">
+      <div class="stage-kicker">Stage 3</div>
+      <div class="stage-name">Harness Engineering</div>
+      <div class="stage-question">核心问题：怎样把 agent 放进一个能稳定工作的系统？</div>
+      <div class="stage-row">
+        <div class="stage-label">主要优化对象</div>
+        <div class="stage-chips">
+          <span class="stage-chip">工具接口</span>
+          <span class="stage-chip">规划与编排</span>
+          <span class="stage-chip">约束与测试</span>
+          <span class="stage-chip">日志反馈</span>
+          <span class="stage-chip">长期状态</span>
+        </div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">擅长解决</div>
+        <div class="stage-strong">让 agent 能拆任务、调工具、看反馈、做修正，并跨多个步骤持续推进复杂工作。</div>
+      </div>
+      <div class="stage-row">
+        <div class="stage-label">今天的重点</div>
+        <div class="stage-limit" style="background:#ecfdf5; color:#166534; border-color:#6ee7b7;">真正决定落地质量的，往往是 harness 设计，而不只是模型参数量。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="evo-arrowbar">
+    <div class="evo-arrow-label">优化重心：文本表达</div>
+    <div class="evo-arrow">→</div>
+    <div class="evo-arrow-label">优化重心：上下文分配</div>
+    <div class="evo-arrow">→</div>
+    <div class="evo-arrow-label">优化重心：运行系统设计</div>
+  </div>
+
+  <div class="evo-strip">
+    <div class="strip-box">
+      <div class="strip-title">你在优化什么</div>
+      <div class="strip-text">从“提示词文本”开始</div>
+    </div>
+    <div class="strip-box">
+      <div class="strip-title">工程单位</div>
+      <div class="strip-text">扩展到“每一步看到的上下文窗口”</div>
+    </div>
+    <div class="strip-box">
+      <div class="strip-title">今天更像什么</div>
+      <div class="strip-text">最终变成“一个完整 agent runtime”</div>
+    </div>
+  </div>
+
+  <section class="harness-panel">
+    <div class="harness-header">
+      <div class="harness-title">现在最重要的 Harness，通常至少有这 7 层</div>
+      <div class="harness-subtitle">
+        课堂上可以把 harness 讲成一句话：它不是一段 prompt，而是 agent 的工作环境。它决定 agent 知道什么、能做什么、出错后怎样被纠正。
+      </div>
+    </div>
+    <div class="harness-grid">
+      <div class="harness-layer">
+        <div class="layer-index">Layer 1</div>
+        <div class="layer-name">Context Layer</div>
+        <div class="layer-desc">系统提示、文档、RAG、历史状态、记忆摘要。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 2</div>
+        <div class="layer-name">Tool Layer</div>
+        <div class="layer-desc">搜索、代码执行、浏览器、数据库、外部 API。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 3</div>
+        <div class="layer-name">Orchestration Layer</div>
+        <div class="layer-desc">planning、todo、subagent、handoff、路由决策。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 4</div>
+        <div class="layer-name">Constraint Layer</div>
+        <div class="layer-desc">schema、lint、tests、权限、沙箱、边界条件。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 5</div>
+        <div class="layer-name">Feedback Layer</div>
+        <div class="layer-desc">日志、trace、失败结果、指标、评测与回灌。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 6</div>
+        <div class="layer-name">Persistence Layer</div>
+        <div class="layer-desc">session、memory、artifact、transcript、checkpoint。</div>
+      </div>
+      <div class="harness-layer">
+        <div class="layer-index">Layer 7</div>
+        <div class="layer-name">Human Governance</div>
+        <div class="layer-desc">approval、review、rollback、monitoring、人类兜底。</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="evo-compare">
+    <section class="compare-card good">
+      <div class="compare-title">较弱模型 + 强 Harness</div>
+      <div class="compare-copy">
+        通过任务拆分、工具调用、显式约束、持续反馈和可恢复状态，一个并不顶级的模型也能稳定完成复杂任务。
+      </div>
+      <div class="compare-highlight">可分解 · 可验证 · 可迭代</div>
+    </section>
+    <section class="compare-card risk">
+      <div class="compare-title">较强模型 + 弱 Harness</div>
+      <div class="compare-copy">
+        即使模型本身很强，如果没有好的工具环境与反馈回路，也容易只做出惊艳 demo，却难以长期稳定落地。
+      </div>
+      <div class="compare-highlight">可能惊艳 · 但不稳</div>
+    </section>
+  </div>
+
+  <div class="evo-quote">
+    Prompt engineering 解决的是 <strong>“怎么说”</strong>；Context engineering 解决的是 <strong>“给它看什么”</strong>；Harness engineering 解决的是 <strong>“把它放进什么系统里工作”</strong>。
+  </div>
+</div>

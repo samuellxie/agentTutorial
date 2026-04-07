@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw 架构图</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #f97316, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 40px;
+  }
+
+  .diagram {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+  }
+
+  /* ── ROWS ── */
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+  }
+
+  /* ── SECTION BOXES ── */
+  .section {
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label .icon {
+    font-size: 16px;
+  }
+
+  /* ── INPUT SOURCES ── */
+  .inputs {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid #2a2a4a;
+    flex: 1;
+    max-width: 1100px;
+  }
+  .inputs .section-label { color: #818cf8; }
+
+  .input-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .input-chip {
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #a5b4fc;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .input-chip:hover {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: rgba(99, 102, 241, 0.5);
+    transform: translateY(-2px);
+  }
+  .input-chip .emoji { font-size: 16px; }
+
+  .heartbeat {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #fca5a5 !important;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.0); }
+    50% { box-shadow: 0 0 12px 4px rgba(239, 68, 68, 0.15); }
+  }
+
+  /* ── ARROW ── */
+  .arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 36px;
+    position: relative;
+  }
+  .arrow::after {
+    content: '';
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4a4a6a, #6366f1);
+  }
+  .arrow-label {
+    position: absolute;
+    right: calc(50% - 120px);
+    background: #0a0a0f;
+    padding: 2px 10px;
+    font-size: 11px;
+    color: #6366f1;
+    border-radius: 4px;
+  }
+
+  .arrow-down-wide {
+    display: flex;
+    justify-content: center;
+    gap: 200px;
+    height: 36px;
+  }
+  .arrow-down-wide .arrow-line {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, #4a4a6a, #f97316);
+  }
+
+  /* ── GATEWAY ── */
+  .gateway {
+    background: linear-gradient(135deg, #1a1a2e 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    flex: 1;
+    max-width: 700px;
+  }
+  .gateway .section-label { color: #38bdf8; }
+
+  .gateway-inner {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .gw-box {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    flex: 1;
+  }
+  .gw-box h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+  }
+  .gw-box p {
+    font-size: 11px;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+
+  /* ── LANE QUEUE ── */
+  .lane-queue {
+    background: linear-gradient(135deg, #1a0e2e 0%, #1e1a2e 100%);
+    border: 1px solid #3b2a5a;
+    flex: 1;
+    max-width: 800px;
+  }
+  .lane-queue .section-label { color: #c084fc; }
+
+  .lanes {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .lane {
+    background: rgba(192, 132, 252, 0.08);
+    border: 1px solid rgba(192, 132, 252, 0.2);
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    flex: 1;
+    max-width: 180px;
+  }
+  .lane h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #d8b4fe;
+    margin-bottom: 4px;
+  }
+  .lane p {
+    font-size: 11px;
+    color: #a78bfa;
+  }
+
+  .lane-note {
+    text-align: center;
+    font-size: 11px;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px dashed rgba(124, 58, 237, 0.3);
+    border-radius: 8px;
+    padding: 8px 16px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  /* ── AGENT LOOP ── */
+  .agent-loop {
+    background: linear-gradient(135deg, #1a2e1a 0%, #1a2e22 100%);
+    border: 1px solid #2a5a2a;
+    flex: 1;
+    max-width: 700px;
+  }
+  .agent-loop .section-label { color: #4ade80; }
+
+  .loop-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .loop-step {
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .loop-step h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #86efac;
+    margin-bottom: 2px;
+  }
+  .loop-step p {
+    font-size: 10px;
+    color: #6ee7b7;
+  }
+
+  .loop-arrow {
+    font-size: 18px;
+    color: #4ade80;
+    font-weight: 700;
+  }
+
+  .loop-back-arrow {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #22c55e;
+  }
+
+  /* ── BOTTOM ROW: TOOLS + STATE ── */
+  .bottom-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .tools {
+    background: linear-gradient(135deg, #2e1a1a 0%, #2e221a 100%);
+    border: 1px solid #5a3a2a;
+    flex: 1;
+    max-width: 400px;
+  }
+  .tools .section-label { color: #fb923c; }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tool-item {
+    background: rgba(251, 146, 60, 0.08);
+    border: 1px solid rgba(251, 146, 60, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .tool-item h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fdba74;
+    margin-bottom: 2px;
+  }
+  .tool-item p {
+    font-size: 10px;
+    color: #c2956a;
+    line-height: 1.3;
+  }
+
+  .state {
+    background: linear-gradient(135deg, #1a2a2e 0%, #1a2e2e 100%);
+    border: 1px solid #2a5a5a;
+    flex: 1;
+    max-width: 400px;
+  }
+  .state .section-label { color: #2dd4bf; }
+
+  .state-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .state-item {
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .state-item .s-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .state-item h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5eead4;
+    margin-bottom: 2px;
+  }
+  .state-item p {
+    font-size: 10px;
+    color: #7ab8ad;
+    line-height: 1.3;
+  }
+
+  /* ── CONTEXT ENGINEERING ── */
+  .context-eng {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1a1a0e 0%, #2e2a1a 100%);
+    border: 1px solid #5a4a2a;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .context-eng .section-label { color: #fbbf24; }
+
+  .context-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ctx-stage {
+    background: rgba(251, 191, 36, 0.06);
+    border: 1px solid rgba(251, 191, 36, 0.18);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    flex: 1;
+    max-width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ctx-stage .ctx-icon { font-size: 24px; margin-bottom: 6px; }
+  .ctx-stage h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fde68a;
+    margin-bottom: 4px;
+  }
+  .ctx-stage p {
+    font-size: 10px;
+    color: #b8a472;
+    line-height: 1.4;
+  }
+
+  .ctx-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .ctx-arrow::after {
+    content: '→';
+    font-size: 22px;
+    color: #fbbf24;
+    font-weight: 700;
+  }
+  .ctx-arrow-label {
+    position: absolute;
+    bottom: -2px;
+    font-size: 9px;
+    color: #a3872a;
+    white-space: nowrap;
+  }
+
+  .ctx-loop-back {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 11px;
+    color: #d97706;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .ctx-loop-line {
+    flex: 1;
+    max-width: 300px;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      #d97706 0px, #d97706 6px,
+      transparent 6px, transparent 12px
+    );
+  }
+
+  .ctx-analogy {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .ctx-analogy-item {
+    background: rgba(251, 191, 36, 0.05);
+    border: 1px dashed rgba(251, 191, 36, 0.2);
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 160px;
+  }
+  .ctx-analogy-item h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fcd34d;
+    margin-bottom: 2px;
+  }
+  .ctx-analogy-item p {
+    font-size: 10px;
+    color: #92844e;
+  }
+  .ctx-analogy-eq {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    color: #fbbf24;
+    font-weight: 700;
+  }
+
+  /* ── KEY INSIGHT BOX ── */
+  .insight {
+    max-width: 1100px;
+    margin: 10px auto 0;
+    background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+    border: 1px solid #44403c;
+    border-radius: 16px;
+    padding: 20px 28px;
+    text-align: center;
+  }
+  .insight h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f97316;
+    margin-bottom: 8px;
+  }
+  .insight p {
+    font-size: 13px;
+    color: #a8a29e;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .insight em { color: #fbbf24; font-style: normal; font-weight: 600; }
+
+  .credits {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 11px;
+    color: #555;
+  }
+  .credits a { color: #6366f1; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>OpenClaw 架构图</h1>
+<p class="subtitle">它之所以“像活的一样”，靠的是事件驱动架构，而不是“自我意识”</p>
+
+<div class="diagram">
+
+  <!-- ROW 1: INPUT SOURCES -->
+  <div class="row">
+    <div class="section inputs">
+      <div class="section-label"><span class="icon">📡</span> 输入来源</div>
+      <div class="input-grid">
+        <div class="input-chip"><span class="emoji">💬</span> WhatsApp</div>
+        <div class="input-chip"><span class="emoji">✈️</span> Telegram</div>
+        <div class="input-chip"><span class="emoji">💼</span> Slack</div>
+        <div class="input-chip"><span class="emoji">🎮</span> Discord</div>
+        <div class="input-chip"><span class="emoji">🔒</span> Signal</div>
+        <div class="input-chip"><span class="emoji">💬</span> iMessage</div>
+        <div class="input-chip"><span class="emoji">🔗</span> Webhook</div>
+        <div class="input-chip"><span class="emoji">⏰</span> 定时任务</div>
+        <div class="input-chip heartbeat"><span class="emoji">💓</span> 心跳计时器（约 30 分钟）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW -->
+  <div class="arrow">
+    <span class="arrow-label">统一消息信封</span>
+  </div>
+
+  <!-- ROW 2: GATEWAY -->
+  <div class="row">
+    <div class="section gateway">
+      <div class="section-label"><span class="icon">🗼</span> Gateway 服务器 — 控制平面</div>
+      <div class="gateway-inner">
+        <div class="gw-box">
+          <h3>渠道适配器</h3>
+          <p>把不同平台的消息标准化成统一的 envelope 格式</p>
+        </div>
+        <div class="gw-box">
+          <h3>路由器</h3>
+          <p>把每个事件映射到正确的 session，并决定优先级</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW -->
+  <div class="arrow">
+    <span class="arrow-label">路由到对应 session lane</span>
+  </div>
+
+  <!-- ROW 3: LANE QUEUE -->
+  <div class="row">
+    <div class="section lane-queue">
+      <div class="section-label"><span class="icon">🛤️</span> Lane 队列系统 — 并发控制</div>
+      <div class="lanes">
+        <div class="lane">
+          <h3>Lane 1</h3>
+          <p>Session A<br>（例如 Telegram 对话）</p>
+        </div>
+        <div class="lane">
+          <h3>Lane 2</h3>
+          <p>Session B<br>（例如 Slack 线程）</p>
+        </div>
+        <div class="lane">
+          <h3>Lane 3</h3>
+          <p>Session C<br>（例如定时任务）</p>
+        </div>
+      </div>
+      <div class="lane-note">
+        ⚡ <strong>默认串行，显式并行</strong> —— 同一 lane 内的任务按顺序逐个执行，以避免状态损坏。只有幂等任务才会放进并行 lane。
+      </div>
+    </div>
+  </div>
+
+  <!-- ARROW -->
+  <div class="arrow">
+    <span class="arrow-label">出队任务</span>
+  </div>
+
+  <!-- ROW 4: AGENT LOOP -->
+  <div class="row">
+    <div class="section agent-loop">
+      <div class="section-label"><span class="icon">🔄</span> Agent Runner — 执行循环</div>
+      <div class="loop-flow">
+        <div class="loop-step">
+          <h3>LLM 调用</h3>
+          <p>生成响应</p>
+        </div>
+        <span class="loop-arrow">→</span>
+        <div class="loop-step">
+          <h3>工具检查</h3>
+          <p>是否需要调用工具？</p>
+        </div>
+        <span class="loop-arrow">→</span>
+        <div class="loop-step">
+          <h3>执行工具</h3>
+          <p>运行并拿到结果</p>
+        </div>
+        <span class="loop-arrow">→</span>
+        <div class="loop-step">
+          <h3>响应</h3>
+          <p>发送回渠道</p>
+        </div>
+      </div>
+      <div class="loop-back-arrow">↩ 工具结果会反馈给 LLM —— 循环持续，直到不再需要工具调用</div>
+    </div>
+  </div>
+
+  <!-- ARROW -->
+  <div class="arrow"></div>
+
+  <!-- ROW 5: TOOLS + STATE -->
+  <div class="bottom-row">
+    <div class="section tools">
+      <div class="section-label"><span class="icon">🔧</span> 工具</div>
+      <div class="tool-grid">
+        <div class="tool-item">
+          <h3>📁 文件系统</h3>
+          <p>读写本地文件</p>
+        </div>
+        <div class="tool-item">
+          <h3>💻 终端</h3>
+          <p>执行 shell 命令</p>
+        </div>
+        <div class="tool-item">
+          <h3>🌐 浏览器</h3>
+          <p>语义快照<br>（可访问性树，不是截图）</p>
+        </div>
+        <div class="tool-item">
+          <h3>🔌 API</h3>
+          <p>调用外部服务</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section state">
+      <div class="section-label"><span class="icon">💾</span> 持久状态 —— “认知的虚拟内存”</div>
+      <div class="state-grid">
+        <div class="state-item">
+          <span class="s-icon">📜</span>
+          <div>
+            <h3>JSONL 记录</h3>
+            <p>逐行记录每次交互的审计日志 —— 事实层面的真实来源</p>
+          </div>
+        </div>
+        <div class="state-item">
+          <span class="s-icon">🧠</span>
+          <div>
+            <h3>MEMORY.md</h3>
+            <p>提炼后的知识、摘要和经验 —— agent 的长期记忆</p>
+          </div>
+        </div>
+        <div class="state-item">
+          <span class="s-icon">🗜️</span>
+          <div>
+            <h3>压缩器</h3>
+            <p>把 LLM 上下文控制在有限范围内。LLM context = cache，disk = source of truth；需要时再把状态分页载回。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXT ENGINEERING -->
+  <div class="section context-eng">
+    <div class="section-label"><span class="icon">🧪</span> 上下文工程 —— “认知的虚拟内存”</div>
+
+    <div class="context-flow">
+      <div class="ctx-stage">
+        <div class="ctx-icon">📨</div>
+        <h3>事件到达</h3>
+        <p>新的消息、定时触发器或心跳事件到来</p>
+      </div>
+      <div class="ctx-arrow"><span class="ctx-arrow-label">取回</span></div>
+      <div class="ctx-stage">
+        <div class="ctx-icon">🔍</div>
+        <h3>检索器</h3>
+        <p>把 JSONL 记录和 MEMORY.md 里相关的过去状态重新分页载入上下文</p>
+      </div>
+      <div class="ctx-arrow"><span class="ctx-arrow-label">注入</span></div>
+      <div class="ctx-stage" style="border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.1);">
+        <div class="ctx-icon">⚡</div>
+        <h3>LLM 上下文窗口</h3>
+        <p>“缓存” —— 模型真正能看到的、有限的工作记忆</p>
+      </div>
+      <div class="ctx-arrow"><span class="ctx-arrow-label">压缩</span></div>
+      <div class="ctx-stage">
+        <div class="ctx-icon">🗜️</div>
+        <h3>压缩器</h3>
+        <p>淘汰并总结旧轮次，把上下文保持在 token 限制之内</p>
+      </div>
+      <div class="ctx-arrow"><span class="ctx-arrow-label">持久化</span></div>
+      <div class="ctx-stage">
+        <div class="ctx-icon">💾</div>
+        <h3>写入磁盘</h3>
+        <p>结果写入 JSONL 记录和 MEMORY.md，成为可持久保存的状态</p>
+      </div>
+    </div>
+
+    <div class="ctx-loop-back">
+      <span class="ctx-loop-line"></span>
+      ↩ 下一次事件会再次从磁盘读取 —— 循环继续
+      <span class="ctx-loop-line"></span>
+    </div>
+
+    <div class="ctx-analogy">
+      <div class="ctx-analogy-item">
+        <h4>LLM Context</h4>
+        <p>= 内存 RAM（快，但有限）</p>
+      </div>
+      <div class="ctx-analogy-eq">=</div>
+      <div class="ctx-analogy-item">
+        <h4>Disk（JSONL + MD）</h4>
+        <p>= 硬盘（慢，但近乎无限）</p>
+      </div>
+      <div class="ctx-analogy-eq">+</div>
+      <div class="ctx-analogy-item">
+        <h4>Retriever + Compactor</h4>
+        <p>= 页表（决定哪些内容进出）</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight">
+    <h2>关键洞见</h2>
+    <p>OpenClaw 不是魔法，它本质上是 <em>被正确实现出来的事件驱动架构</em>。触发器、队列和持久状态共同制造出“智能在持续运转”的表象。让它真正工作的那些模式（事件循环、可持久状态、进程隔离），和操作系统、分布式系统赖以成立的模式，本质上是同一类东西。</p>
+  </div>
+
+</div>
+
+<p class="credits">
+  参考自 <a href="https://x.com/clairevo">@clairevo</a> 和 <a href="https://x.com/Hesamation">@Hesamation</a> 的讨论整理
+</p>
+
+</body>
+</html>
